@@ -1,0 +1,9 @@
+﻿Search keyword report
+"November 1, 2026 - November 30, 2026"
+Keyword,Match type,Campaign,Ad group,Status,Clicks,Cost,Conversions
+sd wan solution,Phrase match,Search | Core,SD-WAN,Enabled,120,"14,210.00",6.00
+managed sd wan,Exact match,Search | Core,SD-WAN,Enabled,60,"7,820.00",4.00
+router price,Broad match,Search | Core,Failover,Enabled,95,"7,350.00",0.00
+sd wan,Broad match,Search | Core,SD-WAN,Enabled,80,"6,900.00",1.00
+network failover,Broad match,Search | Core,Failover,Paused,12,900.00,0.00
+firewall alternative,Phrase match,Search | Competitors,Alternatives,Enabled,40,"6,050.00",1.00

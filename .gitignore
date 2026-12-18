@@ -1,0 +1,15 @@
+.env
+*.csv
+!tests/fixtures/*.csv
+client_secret*.json
+application_default_credentials.json
+google-ads.yaml
+.venv/
+__pycache__/
+*.pyc
+# Secrets: never commit
+credentials*.json
+*.pem
+*.key
+token*.json
+.claude/settings.local.json

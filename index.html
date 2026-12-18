@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ads lead audit · Check your Google Ads in 15 minutes</title>
+<meta name="description" content="A free, guided check of your Google Ads account for lead generation. Upload four standard reports and see whether tracking counts real leads, where money is wasted, and whether the month will land on budget. Nothing leaves your browser.">
+<meta name="claude:search" content="Free guided Google Ads audit for B2B lead generation that runs in the browser: upload conversion actions, search terms, campaign and keyword reports exported from Google Ads and get plain-language findings on tracking, wasted search terms, negative keywords, broad match, smart bidding, budget pacing, and a printable report. Like a PPC account audit tool.">
+<link rel="icon" href="app/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app/css/tokens.css">
+<link rel="stylesheet" href="app/css/base.css">
+<link rel="stylesheet" href="app/css/app.css">
+</head>
+<body>
+<header class="site-head" id="site-head"></header>
+
+<main class="wrap">
+
+<!-- ================================================================ START -->
+<section class="step" id="step-start" data-step="start">
+  <div class="hero">
+    <div>
+      <span class="ds-pill ds-pill--accent">5 steps · about 15 minutes · free</span>
+      <h1 style="margin-top:16px">Is your Google Ads spend turning into real leads?</h1>
+      <p>Download four reports from Google Ads, drop them here, and we'll walk you through what's wrong and exactly where to fix it.</p>
+      <div class="row">
+        <a class="ds-btn ds-btn--primary" href="#upload">Start →</a>
+        <button class="ds-btn ds-btn--quiet" type="button" data-sample>Try it with sample data</button>
+      </div>
+      <p class="privacy" style="margin-top:20px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your files never leave this browser. There's no server and no sign-in.</p>
+    </div>
+    <div class="preview" aria-hidden="true">
+      <div class="row" style="justify-content:space-between"><div class="score"><b>46</b><span class="muted">/ 100 account health</span></div><span class="ds-pill">Example</span></div>
+      <div class="finding high" style="padding:12px 14px"><h3 style="font-size:var(--ds-text-sm)"><span class="ds-pill ds-pill--bad">Fix first</span>“About us page visit” is counted as a lead</h3></div>
+      <div class="finding medium" style="padding:12px 14px"><h3 style="font-size:var(--ds-text-sm)"><span class="ds-pill ds-pill--warn">Fix soon</span>₹9,145 went to searches worth blocking</h3></div>
+      <div class="finding medium" style="padding:12px 14px"><h3 style="font-size:var(--ds-text-sm)"><span class="ds-pill ds-pill--warn">Fix soon</span>Search stopped showing for 4 days</h3></div>
+    </div>
+  </div>
+  <ol class="steps4">
+    <li><b>Upload</b><span>Four reports from Google Ads. We show you where each one is.</span></li>
+    <li><b>Tracking</b><span>Do your conversions count real leads, or page views?</span></li>
+    <li><b>Waste</b><span>Which searches cost money and never convert.</span></li>
+    <li><b>Pacing</b><span>Will the month land on budget? Did ads stop showing?</span></li>
+    <li><b>Report</b><span>Your fixes in order, ready to print or share.</span></li>
+  </ol>
+  <p class="small muted" style="margin-top:24px">Built for lead generation (forms, calls, demo bookings). Prefer the command line or want live data from the API? The Python scripts in this repo do the same checks.</p>
+</section>
+
+<!-- =============================================================== UPLOAD -->
+<section class="step" id="step-upload" data-step="upload" hidden>
+  <div class="page-intro">
+    <span class="kicker"><span class="ds-pill ds-pill--accent">Step 1 of 5</span>About 5 minutes</span>
+    <h1>Download four reports from Google Ads.</h1>
+    <p>Open Google Ads in another tab. Each card below says exactly where to click. Then drop the files here, all at once or one by one.</p>
+  </div>
+  <div class="stack">
+    <label class="drop" id="drop">
+      <input type="file" id="fileInput" accept=".csv,.tsv,.txt" multiple>
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>Drop your CSV files here</b>
+      <span class="small muted">or click to choose them. We work out which report is which.</span>
+    </label>
+    <div class="files" id="files"></div>
+    <p class="hint"><b>?</b><span>Google moves menus around. If something isn't where we say, type the report's name in the search bar at the top of Google Ads. Choose <b>.csv</b> when you download.</span></p>
+  </div>
+</section>
+
+<!-- ============================================================= TRACKING -->
+<section class="step" id="step-tracking" data-step="tracking" hidden>
+  <div class="page-intro">
+    <span class="kicker"><span class="ds-pill ds-pill--accent">Step 2 of 5</span>About 3 minutes</span>
+    <h1>Do your conversions count real leads?</h1>
+    <p>Google bids for whatever you mark as a primary conversion. If that's a page view instead of a form submit, every other number is wrong. So we check this first.</p>
+  </div>
+  <div class="stack" id="tracking"></div>
+</section>
+
+<!-- ================================================================ WASTE -->
+<section class="step" id="step-waste" data-step="waste" hidden>
+  <div class="page-intro">
+    <span class="kicker"><span class="ds-pill ds-pill--accent">Step 3 of 5</span>About 4 minutes</span>
+    <h1>Where is the money leaking?</h1>
+    <p>These are the searches you paid for that look like the wrong people, or that spent money and never converted. Untick anything you want to keep, then copy the rest into Google Ads as negatives.</p>
+  </div>
+  <div class="stack" id="waste"></div>
+</section>
+
+<!-- =============================================================== PACING -->
+<section class="step" id="step-pacing" data-step="pacing" hidden>
+  <div class="page-intro">
+    <span class="kicker"><span class="ds-pill ds-pill--accent">Step 4 of 5</span>About 2 minutes</span>
+    <h1>Will the month land on budget?</h1>
+    <p>Enter your monthly budget. We'll show where spend is heading, and any days a Search campaign stopped showing, which usually means the budget or balance ran out.</p>
+  </div>
+  <div class="stack" id="pacing"></div>
+</section>
+
+<!-- =============================================================== REPORT -->
+<section class="step" id="step-report" data-step="report" hidden>
+  <div class="page-intro">
+    <span class="kicker"><span class="ds-pill ds-pill--ok">Step 5 of 5</span>Done</span>
+    <h1>Your audit.</h1>
+    <p>Everything we found, in the order to fix it. Print it, save it as a PDF, or send it to whoever runs the account.</p>
+  </div>
+  <div class="stack" id="report"></div>
+</section>
+
+<nav class="next-bar" id="next-bar" hidden></nav>
+</main>
+
+<footer class="site-foot noprint">
+  <div class="wrap row" style="justify-content:space-between">
+    <span>Ads lead audit · part of the open-source <a href="https://github.com/AnshTandon05/google-ads-python-toolkit">Google Ads Python toolkit</a> · MIT licence · Not affiliated with Google.</span>
+    <button class="ds-btn ds-btn--quiet" type="button" id="clearAll">Clear my data</button>
+  </div>
+</footer>
+
+<script src="app/js/csv.js"></script>
+<script src="app/js/analyze.js"></script>
+<script src="app/js/app.js"></script>
+</body>
+</html>

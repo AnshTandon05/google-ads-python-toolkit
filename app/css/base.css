@@ -1,0 +1,143 @@
+/* ==========================================================================
+   base.css: reset, type and a small component set, all built on tokens.css.
+   Components only ever read semantic tokens (--ds-ink, --ds-accent ...),
+   so a new palette in tokens.css restyles everything here.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; min-width: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--ds-bg);
+  color: var(--ds-ink);
+  font: 400 var(--ds-text-md)/1.6 var(--ds-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--ds-font-display);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+h1 { font-size: var(--ds-text-3xl); }
+h2 { font-size: var(--ds-text-2xl); }
+h3 { font-size: var(--ds-text-lg); }
+h4 { font-size: var(--ds-text-md); }
+p { color: var(--ds-ink-2); max-width: 68ch; }
+code, kbd, .ds-mono { font-family: var(--ds-font-mono); font-size: 0.9em; }
+img, svg { display: block; max-width: 100%; }
+a { color: var(--ds-accent); text-underline-offset: 3px; }
+
+/* --- Focus ring: keyboard users must always see where they are --------
+   One soft ring, keyboard only. Mouse clicks don't flash a ring. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus { outline: none; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--ds-ring);
+  border-radius: var(--ds-radius-sm);
+}
+
+/* --- Buttons ----------------------------------------------------------------- */
+.ds-btn {
+  --_bg: var(--ds-surface);
+  --_ink: var(--ds-ink);
+  --_line: var(--ds-line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  min-height: 44px;              /* Fitts: a target you can actually hit */
+  padding: 0 var(--ds-space-4);
+  border: 1px solid var(--_line);
+  border-radius: var(--ds-radius-md);
+  background: var(--_bg);
+  color: var(--_ink);
+  font: 600 var(--ds-text-sm)/1 var(--ds-font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-dur-fast) var(--ds-ease-out),
+    border-color var(--ds-dur-fast) var(--ds-ease-out),
+    transform var(--ds-dur-instant) var(--ds-ease-out);
+}
+.ds-btn:hover { --_line: color-mix(in srgb, var(--ds-ink) 25%, var(--ds-line)); }
+.ds-btn:active { transform: scale(0.97); }
+.ds-btn--primary {
+  --_bg: var(--ds-accent);
+  --_ink: var(--ds-accent-ink);
+  --_line: transparent;
+}
+.ds-btn--primary:hover {
+  --_bg: color-mix(in srgb, var(--ds-accent) 88%, var(--ds-ink));
+  --_line: transparent;
+}
+.ds-btn--quiet { --_bg: transparent; --_line: transparent; }
+.ds-btn--quiet:hover { --_bg: var(--ds-surface-2); --_line: transparent; }
+.ds-btn--block { width: 100%; }
+.ds-btn:disabled,
+.ds-btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* --- Cards ---------------------------------------------------------------- */
+.ds-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-lg);
+  padding: var(--ds-space-5);
+}
+.ds-card--tight { padding: var(--ds-space-3) var(--ds-space-4); border-radius: var(--ds-radius-md); }
+
+/* --- Inputs --------------------------------------------------------------- */
+.ds-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--ds-space-3);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font: 400 16px var(--ds-font-body);   /* 16px stops iOS zooming on focus */
+  transition: border-color var(--ds-dur-fast) var(--ds-ease-out), box-shadow var(--ds-dur-fast) var(--ds-ease-out);
+}
+.ds-input:focus-visible { border-color: var(--ds-accent); }
+.ds-input:disabled { opacity: 0.45; cursor: not-allowed; }
+.ds-input[aria-invalid="true"] { border-color: var(--ds-bad); }
+.ds-input[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 3px var(--ds-bad-soft); }
+.ds-field-error { margin-top: var(--ds-space-1); color: var(--ds-bad); font-size: var(--ds-text-sm); }
+
+/* --- Status pills: colour means state ------------------------------------------ */
+.ds-pill {
+  --_c: var(--ds-ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--ds-radius-full);
+  background: color-mix(in srgb, var(--_c) 12%, transparent);
+  color: var(--_c);
+  font: 600 var(--ds-text-xs)/1.2 var(--ds-font-body);
+}
+.ds-pill--ok { --_c: var(--ds-ok); }
+.ds-pill--warn { --_c: var(--ds-warn); }
+.ds-pill--bad { --_c: var(--ds-bad); }
+.ds-pill--accent { --_c: var(--ds-accent); }
+
+/* Small label for metadata: sentence case, mono, no tracking tricks. */
+.ds-meta {
+  font: 500 var(--ds-text-xs)/1.4 var(--ds-font-mono);
+  color: var(--ds-ink-3);
+}
+
+/* Visually hidden, still read by screen readers. */
+.ds-sr {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Layout helper: a row of items with even gaps */
+.ds-row { display: flex; gap: var(--ds-space-3); align-items: center; flex-wrap: wrap; }
+.ds-row--between { justify-content: space-between; }
