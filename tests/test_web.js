@@ -59,6 +59,26 @@ t("parser edge cases", () => {
   assert.strictEqual(C.categoryOf("", "About page visit").value, "PAGE_VIEW");
 });
 
+t("day-segmented export: Total rows in any column are skipped", () => {
+  const text = "Campaign report\nNovember 1, 2026 - November 30, 2026\nDay,Campaign,Campaign type,Cost,Impr.,Conversions\n" +
+    "2026-11-01,Search | Core,Search,1000.00,500,1\n2026-11-01,Display,Display,200.00,900,0\n" +
+    "2026-11-01,Total: Account,,1200.00,1400,1\n2026-11-02,Search | Core,Search,800.00,400,0\n" +
+    "2026-11-02,Total: Campaigns,,800.00,400,0\n--,Total: Search,,1800.00,900,1\nTotal: Account,,,2000.00,1800,1\n";
+  const r = C.read("campaigns", text);
+  assert.strictEqual(r.rows.length, 3);
+  assert.strictEqual(r.rows.reduce((s, x) => s + x.cost, 0), 2000);
+  const kw = C.read("searchTerms", "Search term,Cost,Conversions\ntotal network solutions,500,1\nTotal: Search terms,500,1\n");
+  assert.deepStrictEqual(kw.rows.map((x) => x.term), ["total network solutions"]);
+});
+
+t("pasted table from the browser (tab separated, no title rows)", () => {
+  const pasted = "Conversion action\tAction optimization\tCount\tAll conv.\nLead form submit\tPrimary action\tOne\t12.00\nPage visit\tSecondary action\tEvery\t40.00\n";
+  const r = C.read("conversions", pasted);
+  assert.strictEqual(r.rows.length, 2);
+  assert.strictEqual(r.rows[0].primary_for_goal, true);
+  assert.strictEqual(r.rows[0].conversions, 12);
+});
+
 t("triage matches the Python version", () => {
   const data = [
     { term: "sd-wan vendors india", cost: 4200, clicks: 40, conversions: 2 },

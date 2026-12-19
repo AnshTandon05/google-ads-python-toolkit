@@ -89,10 +89,10 @@
   /* ------------------------------------------------------------- uploading */
   var FILES = [
     { kind: "conversions", title: "Conversion actions", used: "Step 2 · Tracking", need: "Most important",
-      how: ["In Google Ads, click <b>Goals</b>, then <b>Conversions</b>, then <b>Summary</b>.",
+      how: ["In Google Ads, click <b>Goals</b>, then <b>Conversions</b>, and open the table that lists every conversion action (called <b>All conversions</b> in newer accounts).",
             "Set the date range (top right) to <b>Last 30 days</b>.",
-            "Check the table has an <b>Action optimization</b> column. If not: <b>Columns</b> → tick <b>Action optimization</b> and <b>Count</b> → Apply.",
-            "Click the <b>download</b> icon above the table and choose <b>.csv</b>."] },
+            "Make sure the <b>Action optimization</b> and <b>Count</b> columns show. If not, add them from the <b>Columns</b> menu.",
+            "This table often has <b>no download button</b>. Select it from the header row to the last row, copy (<b>Ctrl+C</b>), and paste it into the box below."] },
     { kind: "searchTerms", title: "Search terms", used: "Step 3 · Waste", need: "Important",
       how: ["Click <b>Campaigns</b>, then <b>Insights and reports</b>, then <b>Search terms</b>.",
             "Date range: <b>Last 30 days</b> (or longer if you spend little).",
@@ -119,7 +119,10 @@
         "<h3>" + f.title + ' <span class="ds-pill' + (f.need === "Optional" ? "" : f.need === "Most important" ? " ds-pill--accent" : "") + '">' + f.need + '</span></h3>' +
         '<p class="small muted">Used in ' + f.used + "</p>" +
         "<details" + (got ? "" : i === 0 ? " open" : "") + "><summary>How to download it</summary><ol>" + f.how.map(function (h) { return "<li>" + h + "</li>"; }).join("") + "</ol></details>" +
-        status + '<p class="status bad" data-err hidden></p></div>' +
+        status + '<p class="status bad" data-err hidden></p>' +
+        '<details class="paste"' + (f.kind === "conversions" && !got ? " open" : "") + '><summary>No download button? Paste the table instead</summary>' +
+        '<textarea class="ds-input" rows="4" data-paste="' + f.kind + '" aria-label="Paste the ' + f.title + ' table" placeholder="Select the whole table in Google Ads, starting from the header row, copy it and paste it here"></textarea>' +
+        '<button class="ds-btn" type="button" data-usepaste="' + f.kind + '">Use this table</button></details></div>' +
         '<div class="row"><label class="ds-btn"><input type="file" accept=".csv,.tsv,.txt" data-pick="' + f.kind + '" hidden>' + (got ? "Replace" : "Choose file") + "</label>" +
         (got ? '<button class="ds-btn ds-btn--quiet" type="button" data-remove="' + f.kind + '">Remove</button>' : "") + "</div></div>";
     }).join("");
@@ -512,6 +515,15 @@
   /* ----------------------------------------------------------------- events */
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-sample]")) { e.preventDefault(); loadSamples(); }
+    var up = e.target.closest("[data-usepaste]");
+    if (up) {
+      var kind = up.dataset.usepaste, box = $('[data-paste="' + kind + '"]'), text = box ? box.value : "";
+      if (!text.trim()) { toast("Paste the table into the box first."); return; }
+      var res = ingest("Pasted table", text, kind);
+      render("upload");
+      if (res.error) { var card = $('.file[data-kind="' + kind + '"]'), el = card && $("[data-err]", card); if (el) { el.textContent = res.error; el.hidden = false; } }
+      else toast("Got it: " + int(state.files[kind].rows.length) + " rows.");
+    }
     var rm = e.target.closest("[data-remove]");
     if (rm) { delete state.files[rm.dataset.remove]; save(); render("upload"); }
     if (e.target.closest("#printBtn")) { markDone("report"); window.print(); }

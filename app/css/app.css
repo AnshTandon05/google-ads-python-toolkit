@@ -187,3 +187,6 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--ds-accen
 
 /* Pills carry the severity label: keep them readable */
 .ds-pill { font-size: 0.75rem; }
+
+.file .paste { margin-top: 8px; }
+.file .paste textarea { margin: 8px 0; min-height: 90px; font: 400 var(--ds-text-sm)/1.4 var(--ds-font-mono); resize: vertical; }

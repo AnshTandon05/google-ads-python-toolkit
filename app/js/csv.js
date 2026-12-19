@@ -86,8 +86,10 @@
     Object.keys(fields).forEach(function (f) { var j = find(header, fields[f]); if (j > -1) cols[f] = j; });
     var out = [];
     for (i = h + 1; i < rows.length; i++) {
-      var r = rows[i], first = String(r[0] || "").trim().toLowerCase();
-      if (first.indexOf("total") === 0) continue;
+      var r = rows[i];
+      /* Google adds summary rows ("Total: Account", "Total: Campaigns", "Total: Search")
+         and can put the label in any column, including on day-segmented exports. */
+      if (r.some(function (c) { return /^\s*total\s*(?:[:\-\u2013]|$)/i.test(String(c)); })) continue;
       var o = {};
       Object.keys(cols).forEach(function (f) { o[f] = r[cols[f]] === undefined ? "" : String(r[cols[f]]).trim(); });
       out.push(o);
